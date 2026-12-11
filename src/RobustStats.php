@@ -152,9 +152,18 @@ class RobustStats implements StatsInterface, ExportableInterface
         return $this->calculateConfidenceIntervals($this->prepareData($data, true));
     }
 
+    /**
+     * Get a complete summary of robust metrics.
+     *
+     * @param bool $sort Retained for backwards compatibility. Sorting is now
+     *                   always performed internally: positional statistics
+     *                   (median, quantiles, IQR) require a sorted dataset, and
+     *                   relying on caller-provided ordering via sort=false
+     *                   previously returned silently incorrect results.
+     */
     public function getSummary(array $data, bool $sort = true, int $decimals = 2): array
     {
-        $prepared = $this->prepareData($data, $sort);
+        $prepared = $this->prepareData($data, true);
         $n = count($prepared);
 
         $median = QuantileEngine::medianSorted($prepared);

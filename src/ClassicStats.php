@@ -108,10 +108,16 @@ class ClassicStats implements StatsInterface, ExportableInterface
 
     /**
      * Get a complete summary of classic metrics.
+     *
+     * @param bool $sort Retained for backwards compatibility. Sorting is now
+     *                   always performed internally: positional statistics
+     *                   (median) require a sorted dataset, and relying on
+     *                   caller-provided ordering via sort=false previously
+     *                   returned silently incorrect results.
      */
     public function getSummary(array $data, bool $sort = true, int $decimals = 2): array
     {
-        $prepared = $this->prepareData($data, $sort);
+        $prepared = $this->prepareData($data, true);
 
         return [
             'mean'           => round($this->calculateMean($prepared), $decimals),

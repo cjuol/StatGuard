@@ -124,6 +124,19 @@ class RobustStatsTest extends TestCase
         $this->assertIsArray($summary['outliers']);
     }
 
+    public function testGetSummarySortFlagDoesNotAffectResult(): void
+    {
+        $unsorted = [30, 10, 20, 40, 50];
+
+        $sortedSummary = $this->stats->getSummary($unsorted, true, 4);
+        $unsortedSummary = $this->stats->getSummary($unsorted, false, 4);
+
+        // sort=false must not silently return wrong positional statistics.
+        $this->assertSame($sortedSummary['median'], $unsortedSummary['median']);
+        $this->assertSame($sortedSummary['iqr'], $unsortedSummary['iqr']);
+        $this->assertSame(30.0, $unsortedSummary['median']);
+    }
+
     public function testExportJsonMatchesSummary(): void
     {
         $json = $this->stats->toJson($this->datosReferencia);

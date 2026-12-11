@@ -96,6 +96,18 @@ class ClassicStatsTest extends TestCase
         $this->assertEquals(10, $summary['count']);
     }
 
+    public function testGetSummarySortFlagDoesNotAffectResult(): void
+    {
+        $unsorted = [30, 10, 20, 40, 50];
+
+        $sortedSummary = $this->stats->getSummary($unsorted, true, 4);
+        $unsortedSummary = $this->stats->getSummary($unsorted, false, 4);
+
+        // sort=false must not silently return a wrong median.
+        $this->assertSame($sortedSummary['median'], $unsortedSummary['median']);
+        $this->assertSame(30.0, $unsortedSummary['median']);
+    }
+
     public function testExportJsonMatchesSummary(): void
     {
         $json = $this->stats->toJson($this->datosReferencia);
