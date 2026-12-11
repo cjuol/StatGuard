@@ -50,7 +50,7 @@ $$
 For an ordered set $x_{(1)} \le \dots \le x_{(n)}$, quantiles follow rules defined by $p_k$ and parameters $(a, b)$:
 
 $$
-p_k = \frac{k - a}{n + b}
+p_k = \frac{k - a}{n - a - b + 1}
 $$
 
 Linear interpolation applies between $x_{(j)}$ and $x_{(j+1)}$ when $p$ falls between positions. StatGuard implements the 9 types used by R.
@@ -62,7 +62,7 @@ Linear interpolation applies between $x_{(j)}$ and $x_{(j+1)}$ when $p$ falls be
 | 3 | $(k - 0.5) / n$ | -0.5 | 0 | Nearest order statistic. |
 | 4 | $k / n$ | 0 | 1 | Linear interpolation of CDF. |
 | 5 | $(k - 0.5) / n$ | 0.5 | 0.5 | Hazen (1914). |
-| 6 | $k / (n + 1)$ | 0 | 1 | Weibull (1939). |
+| 6 | $k / (n + 1)$ | 0 | 0 | Weibull (1939). |
 | 7 | $(k - 1) / (n - 1)$ | 1 | 1 | R default, mode of $F(x)$. |
 | 8 | $(k - 1/3) / (n + 1/3)$ | 1/3 | 1/3 | Median-unbiased. |
 | 9 | $(k - 3/8) / (n + 1/4)$ | 3/8 | 3/8 | Normal-unbiased. |

@@ -50,7 +50,7 @@ $$
 Para un conjunto ordenado $x_{(1)} \le \dots \le x_{(n)}$, los cuantiles siguen reglas definidas por $p_k$ y por los parametros $(a, b)$:
 
 $$
-p_k = \frac{k - a}{n + b}
+p_k = \frac{k - a}{n - a - b + 1}
 $$
 
 La interpolacion lineal se aplica entre $x_{(j)}$ y $x_{(j+1)}$ cuando $p$ cae entre posiciones. StatGuard implementa los 9 tipos usados por R.
@@ -62,7 +62,7 @@ La interpolacion lineal se aplica entre $x_{(j)}$ y $x_{(j+1)}$ cuando $p$ cae e
 | 3 | $(k - 0.5) / n$ | -0.5 | 0 | Estadistico de orden mas cercano. |
 | 4 | $k / n$ | 0 | 1 | Interpolacion lineal de CDF. |
 | 5 | $(k - 0.5) / n$ | 0.5 | 0.5 | Hazen (1914). |
-| 6 | $k / (n + 1)$ | 0 | 1 | Weibull (1939). |
+| 6 | $k / (n + 1)$ | 0 | 0 | Weibull (1939). |
 | 7 | $(k - 1) / (n - 1)$ | 1 | 1 | Default de R, modo de $F(x)$. |
 | 8 | $(k - 1/3) / (n + 1/3)$ | 1/3 | 1/3 | Mediana-no-sesgada. |
 | 9 | $(k - 3/8) / (n + 1/4)$ | 3/8 | 3/8 | Normal-no-sesgada. |

@@ -158,7 +158,7 @@ StatGuard replica las definiciones de cuantiles de R v4.x. La tabla resume los n
 | 3 | $(k - 0.5) / n$ | -0.5 | 0 | Estadistico de orden mas cercano. |
 | 4 | $k / n$ | 0 | 1 | Interpolacion lineal de la CDF. |
 | 5 | $(k - 0.5) / n$ | 0.5 | 0.5 | Hazen (1914). |
-| 6 | $k / (n + 1)$ | 0 | 1 | Weibull (1939). |
+| 6 | $k / (n + 1)$ | 0 | 0 | Weibull (1939). |
 | 7 | $(k - 1) / (n - 1)$ | 1 | 1 | Por defecto de R, modo de $F(x)$. |
 | 8 | $(k - 1/3) / (n + 1/3)$ | 1/3 | 1/3 | Mediana-no-sesgado. |
 | 9 | $(k - 3/8) / (n + 1/4)$ | 3/8 | 3/8 | Normal-no-sesgado. |
